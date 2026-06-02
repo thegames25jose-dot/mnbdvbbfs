@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pastelería Ashly | Dulces con Amor</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700;900&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <script>tailwind.config = { darkMode: 'class' }</script>
+    <style>
+        :root {
+            --blue-deep: #0f2557;
+            --blue-mid: #1a3a8f;
+            --blue-bright: #2563eb;
+            --blue-light: #dbeafe;
+            --blue-pale: #eff6ff;
+            --gold: #c8a85e;
+            --white: #ffffff;
+        }
+        body { font-family: 'DM Sans', sans-serif; transition: background-color 0.3s, color 0.3s; background: var(--blue-pale); }
+        h1,h2,h3,h4,.font-display { font-family: 'Cormorant Garamond', serif; }
+
+        .hero-bg {
+            background: linear-gradient(135deg, rgba(15, 37, 87, 0.93) 0%, rgba(26, 58, 143, 0.88) 100%),
+                url('https://images.unsplash.com/photo-1578985545062-69928b1d9587?q=80&w=1920&auto=format&fit=crop') center/cover no-repeat;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.4;
+        }
+
+        .product-card { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        .product-card:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(37,99,235,0.15); }
+
+        .accent { color: var(--blue-bright); }
+        .accent-bg { background-color: var(--blue-bright); }
+        .accent-bg-light { background-color: var(--blue-pale); }
+        .accent-border { border-color: var(--blue-bright); }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--blue-mid), var(--blue-bright));
+            transition: all 0.2s;
+        }
+        .btn-primary:hover { background: linear-gradient(135deg, var(--blue-deep), var(--blue-mid)); transform: translateY(-1px); box-shadow: 0 8px 20px rgba(37,99,235,0.3); }
+
+        .btn-gold {
+            background: linear-gradient(135deg, #b8973e, var(--gold));
+            transition: all 0.2s;
+        }
+        .btn-gold:hover { background: linear-gradient(135deg, #9a7c2e, #b8973e); transform: translateY(-1px); }
+
+        .ribbon {
+            position: absolute; top: 14px; right: -4px;
+            background: var(--blue-bright); color: white;
+            font-size: 10px; font-weight: 700;
+            padding: 3px 12px 3px 10px; text-transform: uppercase;
+            letter-spacing: .05em; border-radius: 3px 0 0 3px;
+        }
+        .ribbon::after {
+            content: ''; position: absolute; right: -6px; top: 0;
+            border-style: solid; border-width: 12px 0 12px 6px;
+            border-color: transparent transparent transparent var(--blue-mid);
+        }
+        .ribbon.gold-ribbon { background: var(--gold); }
+        .ribbon.gold-ribbon::after { border-color: transparent transparent transparent #b8973e; }
+
+        .divider-cake {
+            display: flex; align-items: center; gap: 1rem;
+            margin: 0 auto 2rem; max-width: 200px;
+        }
+        .divider-cake::before, .divider-cake::after {
+            content: ''; flex: 1; height: 1px; background: var(--blue-light);
+        }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--blue-pale); }
+        ::-webkit-scrollbar-thumb { background: var(--blue-bright); border-radius: 3px; }
+
+        @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+        .float { animation: float 3.5s ease-in-out infinite; }
+
+        @keyframes fade-in-up { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:none; } }
+        .fade-in-up { animation: fade-in-up 0.7s ease both; }
+        .delay-1 { animation-delay: .15s; }
+        .delay-2 { animation-delay: .3s; }
+        .delay-3 { animation-delay: .45s; }
+
+        .blue-card { background: white; border: 1px solid var(--blue-light); }
+        .blue-card:hover { border-color: var(--blue-bright); }
+
+        .stats-bar { background: linear-gradient(135deg, var(--blue-deep) 0%, var(--blue-mid) 100%); }
+
+        .promo-banner { 
+            background: linear-gradient(90deg, var(--blue-deep), var(--blue-mid), var(--blue-bright));
+            animation: shimmer 3s ease-in-out infinite alternate;
+        }
+        @keyframes shimmer { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
+
+        .testimonial-card { border-left: 4px solid var(--blue-bright); }
+
+        .btn-cash {
+            background: linear-gradient(135deg, #16a34a, #22c55e);
+            transition: all 0.2s;
+        }
+        .btn-cash:hover { background: linear-gradient(135deg, #15803d, #16a34a); transform: translateY(-1px); box-shadow: 0 8px 20px rgba(34,197,94,0.3); }
+
+        .payment-tab { transition: all 0.2s; }
+        .nav-link::after { content: ''; position: absolute; bottom: -2px; left: 0; width: 0; height: 2px; background: var(--blue-bright); transition: width 0.3s; }
+        .nav-link:hover::after { width: 100%; }
+
+        input[type=range]::-webkit-slider-thumb { background: var(--blue-bright); }
+    </style>
+</head>
+<body class="text-slate-800 relative overflow-x-hidden">
+
+    <!-- PROMO BANNER -->
+    <div class="promo-banner text-white text-center py-2 text-xs font-bold tracking-wider uppercase z-50 relative">
+        🎂 &nbsp; ¡Pedidos con 48h de anticipación — Delivery gratis en pedidos mayores a RD$ 3,000! &nbsp; 🎂
+    </div>
+
+    <!-- NAV -->
+    <nav class="bg-white/97 backdrop-blur-md shadow-sm fixed w-full z-40 transition-colors border-b border-blue-100" style="top: 32px;">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <i class="fa-solid fa-cake-candles text-3xl" style="color:var(--blue-bright)"></i>
+                <h1 class="text-2xl font-display font-bold tracking-tight text-slate-800">Pastelería <span style="color:var(--blue-bright)">Ashly</span></h1>
+            </div>
+            <div class="hidden lg:flex gap-8 text-sm font-semibold uppercase tracking-wider text-slate-600">
+                <a href="#inicio" class="nav-link hover:text-blue-600 transition">Inicio</a>
+                <a href="#catalogo" class="nav-link hover:text-blue-600 transition">Catálogo</a>
+                <a href="#cotizador" class="nav-link hover:text-blue-600 transition">Diseña tu Torta</a>
+                <a href="#servicios" class="nav-link hover:text-blue-600 transition">Servicios</a>
+                <a href="#nosotros" class="nav-link hover:text-blue-600 transition">Nosotros</a>
+                <a href="#galeria" class="nav-link hover:text-blue-600 transition">Galería</a>
+                <a href="#contacto" class="nav-link hover:text-blue-600 transition">Contacto</a>
+            </div>
+            <button onclick="toggleCartMenu()" class="flex items-center gap-2 btn-primary text-white px-5 py-2.5 rounded-xl relative font-medium shadow-md shadow-blue-300/30">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <span id="cart-count" class="bg-amber-400 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center absolute -top-2 -right-2 font-bold">0</span>
+                <span class="hidden sm:inline">Mi Pedido</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- CARRITO SIDEBAR -->
+    <div id="cart-sidebar" class="fixed top-0 right-0 h-full w-full max-w-md bg-white shadow-2xl z-50 transform translate-x-full transition-transform duration-300 border-l border-blue-100">
+        <div class="p-6 h-full flex flex-col justify-between overflow-y-auto">
+            <div>
+                <div class="flex justify-between items-center pb-4 border-b border-blue-100">
+                    <h3 class="text-xl font-display font-bold flex items-center gap-2"><i class="fa-solid fa-bag-shopping" style="color:var(--blue-bright)"></i> Tu Pedido</h3>
+                    <button onclick="toggleCartMenu()" class="text-slate-400 hover:text-slate-600 text-xl"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                <div id="cart-items-container" class="mt-6 space-y-4 max-h-[30vh] overflow-y-auto pr-1">
+                    <p class="text-slate-400 text-center py-8 text-sm">Tu pedido está vacío 🎂</p>
+                </div>
+
+                <!-- Método de pago -->
+                <div class="mt-6 pt-6 border-t border-blue-100">
+                    <h4 class="text-sm font-bold text-slate-400 uppercase tracking-wider mb-4"><i class="fa-regular fa-credit-card mr-1"></i> Método de Pago</h4>
+
+                    <!-- Selector de método -->
+                    <div class="grid grid-cols-3 gap-2 mb-4">
+                        <label onclick="togglePaymentPanel('tarjeta')" class="payment-tab border-2 border-blue-500 bg-blue-50 p-3 rounded-xl flex flex-col items-center gap-1 cursor-pointer transition text-center" id="tab-tarjeta">
+                            <input type="radio" name="payment-method" value="Crédito" checked class="hidden">
+                            <i class="fa-solid fa-credit-card text-blue-500 text-base"></i>
+                            <span class="text-[10px] font-bold text-slate-700">T. Crédito</span>
+                        </label>
+                        <label onclick="togglePaymentPanel('debito')" class="payment-tab border border-blue-100 bg-white p-3 rounded-xl flex flex-col items-center gap-1 cursor-pointer transition text-center" id="tab-debito">
+                            <input type="radio" name="payment-method" value="Débito" class="hidden">
+                            <i class="fa-solid fa-money-check text-slate-400 text-base"></i>
+                            <span class="text-[10px] font-bold text-slate-500">T. Débito</span>
+                        </label>
+                        <label onclick="togglePaymentPanel('efectivo')" class="payment-tab border border-blue-100 bg-white p-3 rounded-xl flex flex-col items-center gap-1 cursor-pointer transition text-center" id="tab-efectivo">
+                            <input type="radio" name="payment-method" value="Efectivo" class="hidden">
+                            <i class="fa-solid fa-money-bill-wave text-slate-400 text-base"></i>
+                            <span class="text-[10px] font-bold text-slate-500">Efectivo</span>
+                        </label>
+                    </div>
+
+                    <!-- Panel Tarjeta (Crédito / Débito) -->
+                    <div id="panel-tarjeta" class="space-y-3 bg-blue-50 p-4 rounded-2xl border border-blue-100">
+                        <div class="relative">
+                            <label class="block text-[11px] font-bold text-slate-400 uppercase mb-1">Número de Tarjeta</label>
+                            <input type="text" id="card-number" oninput="handleCardFormatting(this)" placeholder="0000 0000 0000 0000" maxlength="19" class="w-full px-3 py-2 pr-10 rounded-lg border border-blue-200 bg-white focus:ring-2 focus:ring-blue-400 focus:outline-none text-sm font-medium tracking-widest">
+                            <div class="absolute right-3 bottom-2 text-slate-400 text-lg" id="card-brand-icon"><i class="fa-solid fa-credit-card"></i></div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-400 uppercase mb-1">Expiración</label>
+                                <input type="text" id="card-expiry" oninput="handleExpiryFormatting(this)" placeholder="MM/AA" maxlength="5" class="w-full px-3 py-2 text-center rounded-lg border border-blue-200 bg-white focus:ring-2 focus:ring-blue-400 focus:outline-none text-sm font-medium">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-400 uppercase mb-1">CVV / CVC</label>
+                                <input type="text" id="card-cvv" oninput="this.value = this.value.replace(/[^0-9]/g, '')" placeholder="123" maxlength="4" class="w-full px-3 py-2 text-center rounded-lg border border-blue-200 bg-white focus:ring-2 focus:ring-blue-400 focus:outline-none text-sm font-medium">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Panel Efectivo -->
+                    <div id="panel-efectivo" class="hidden space-y-3 bg-green-50 p-4 rounded-2xl border border-green-200">
+                        <div class="flex items-center gap-3 mb-2">
+                            <div class="w-10 h-10 bg-green-100 rounded-xl flex items-center justify-center text-green-600 text-xl">
+                                <i class="fa-solid fa-money-bill-wave"></i>
+                            </div>
+                            <div>
+                                <p class="text-sm font-bold text-slate-700">Pago en Efectivo</p>
+                                <p class="text-[11px] text-slate-500">El pago se realiza al momento de la entrega o recogida.</p>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-400 uppercase mb-1">Tu Nombre Completo</label>
+                            <input type="text" id="cash-name" placeholder="Ej: Juan Pérez" class="w-full px-3 py-2 rounded-lg border border-green-200 bg-white focus:ring-2 focus:ring-green-400 focus:outline-none text-sm font-medium">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-400 uppercase mb-1">Dirección de Entrega</label>
+                            <input type="text" id="cash-address" placeholder="Ej: Calle Duarte 45, Sto. Dgo." class="w-full px-3 py-2 rounded-lg border border-green-200 bg-white focus:ring-2 focus:ring-green-400 focus:outline-none text-sm font-medium">
+                        </div>
+                        <div class="bg-green-100 border border-green-300 rounded-xl p-3 flex gap-2 items-start">
+                            <i class="fa-solid fa-circle-info text-green-600 mt-0.5 text-sm"></i>
+                            <p class="text-[11px] text-green-800 font-medium leading-relaxed">Al confirmar, tu pedido será enviado por WhatsApp para coordinar fecha, hora y lugar de entrega.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-blue-100 pt-4 mt-6">
+                <div class="flex justify-between font-bold text-lg mb-4">
+                    <span>Total Estimado:</span>
+                    <span id="cart-total" style="color:var(--blue-bright)">RD$ 0</span>
+                </div>
+                <button id="checkout-btn" onclick="checkoutCart()" class="w-full btn-primary text-white font-bold py-3 rounded-xl transition flex items-center justify-center gap-2">
+                    <i class="fa-brands fa-whatsapp text-lg"></i> Confirmar Pedido por WhatsApp
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- HERO -->
+    <section id="inicio" class="hero-bg min-h-screen flex items-center text-white" style="padding-top: 112px;">
+        <div class="max-w-7xl mx-auto px-6 text-center py-20">
+            <div class="float inline-block mb-6 text-6xl">🎂</div>
+            <span class="bg-blue-500/20 border border-blue-400/30 px-4 py-1.5 rounded-full text-xs font-semibold tracking-widest uppercase mb-4 inline-block text-blue-200 fade-in-up">República Dominicana • Santo Domingo</span>
+            <h2 class="font-display text-5xl md:text-7xl font-black mb-6 tracking-tight fade-in-up delay-1 leading-tight">Endulzamos tus momentos más <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-300 to-sky-200">especiales</span></h2>
+            <p class="text-xl md:text-2xl mb-10 text-blue-100 max-w-3xl mx-auto fade-in-up delay-2">Tortas artesanales, postres personalizados y pasteles de celebración elaborados con amor e ingredientes premium.</p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center fade-in-up delay-3">
+                <a href="#catalogo" class="btn-primary shadow-lg shadow-blue-700/40 px-8 py-4 rounded-xl text-lg font-bold transition flex items-center justify-center gap-2">Ver Catálogo <i class="fa-solid fa-arrow-right text-sm"></i></a>
+                <a href="#cotizador" class="bg-white/15 border border-white/30 hover:bg-white/25 px-8 py-4 rounded-xl text-lg font-bold transition">Diseña tu Torta</a>
+            </div>
+
+            <!-- Hero Stats -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-20 max-w-4xl mx-auto fade-in-up delay-3">
+                <div class="bg-white/10 border border-white/15 p-5 rounded-2xl text-center backdrop-blur-sm">
+                    <div class="text-3xl font-display font-black text-white">500+</div>
+                    <div class="text-xs text-blue-200 font-semibold mt-1 uppercase tracking-wider">Clientes Felices</div>
+                </div>
+                <div class="bg-white/10 border border-white/15 p-5 rounded-2xl text-center backdrop-blur-sm">
+                    <div class="text-3xl font-display font-black text-white">8+</div>
+                    <div class="text-xs text-blue-200 font-semibold mt-1 uppercase tracking-wider">Años de Experiencia</div>
+                </div>
+                <div class="bg-white/10 border border-white/15 p-5 rounded-2xl text-center backdrop-blur-sm">
+                    <div class="text-3xl font-display font-black text-white">100%</div>
+                    <div class="text-xs text-blue-200 font-semibold mt-1 uppercase tracking-wider">Artesanal</div>
+                </div>
+                <div class="bg-white/10 border border-white/15 p-5 rounded-2xl text-center backdrop-blur-sm">
+                    <div class="text-3xl font-display font-black text-white">48h</div>
+                    <div class="text-xs text-blue-200 font-semibold mt-1 uppercase tracking-wider">Entrega Rápida</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CATÁLOGO -->
+    <section id="catalogo" class="py-24 bg-white transition-colors">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="divider-cake"><i class="fa-solid fa-star text-blue-300 text-xs"></i></div>
+            <h2 class="font-display text-4xl md:text-5xl font-black text-center mb-3 text-slate-800">Nuestro Catálogo</h2>
+            <p class="text-center text-slate-500 mb-12 max-w-xl mx-auto">Elaborados con ingredientes frescos, con entrega disponible en Santo Domingo.</p>
+
+            <div class="mb-12 max-w-6xl mx-auto bg-blue-50 p-6 rounded-2xl border border-blue-100 shadow-sm space-y-6">
+                <div class="relative">
+                    <input type="text" id="search-bar" oninput="filterProducts()" placeholder="Buscar por sabor, tipo, ocasión..." class="w-full px-6 py-3.5 pl-12 rounded-xl border border-blue-200 bg-white focus:ring-2 focus:ring-blue-400 focus:outline-none text-base">
+                    <i class="fa-solid fa-magnifying-glass absolute left-4 top-4 text-blue-300 text-lg"></i>
+                </div>
+                <div class="flex flex-col gap-6 justify-between items-center pt-2 border-t border-blue-100">
+                    <div class="flex flex-wrap gap-2 justify-center w-full" id="category-filters"></div>
+                    <div class="w-full md:w-96 space-y-1">
+                        <div class="flex justify-between text-xs font-bold text-slate-500 uppercase"><span>Precio Máx:</span><span id="price-filter-val" style="color:var(--blue-bright)">RD$ 12,000</span></div>
+                        <input type="range" id="price-range" min="500" max="12000" step="100" value="12000" oninput="filterProducts()" class="w-full h-2 bg-blue-100 rounded-lg appearance-none cursor-pointer accent-blue-500">
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6" id="products-container"></div>
+        </div>
+    </section>
+
+    <!-- DISEÑA TU TORTA (Cotizador) -->
+    <section id="cotizador" class="py-24 transition-colors" style="background: var(--blue-pale);">
+        <div class="max-w-4xl mx-auto px-6 bg-white p-8 md:p-12 rounded-3xl shadow-xl border border-blue-100">
+            <div class="text-center mb-8">
+                <span class="bg-blue-100 text-blue-700 px-4 py-1.5 rounded-full text-xs font-bold tracking-widest uppercase">Asistente de Personalización</span>
+                <h2 class="font-display text-3xl md:text-4xl font-extrabold mt-3 text-slate-800">Diseña tu Torta Perfecta</h2>
+                <p class="text-slate-500 mt-2">Indica el presupuesto y la ocasión; te sugeriremos la combinación ideal al instante.</p>
+            </div>
+            <div class="space-y-8">
+                <div>
+                    <div class="flex justify-between items-center mb-3">
+                        <label class="font-bold text-lg text-slate-800">Presupuesto Estimado:</label>
+                        <span id="budget-value" class="text-2xl font-black" style="color:var(--blue-bright)">RD$ 3,000</span>
+                    </div>
+                    <input type="range" id="pc-budget" min="1000" max="12000" step="200" value="3000" oninput="calculateCustomPC()" class="w-full h-2.5 bg-blue-100 rounded-lg appearance-none cursor-pointer accent-blue-500">
+                    <div class="flex justify-between text-xs text-slate-400 font-bold mt-1"><span>RD$ 1,000</span><span>RD$ 6,000</span><span>RD$ 12,000+</span></div>
+                </div>
+                <div>
+                    <label class="block font-bold text-lg mb-3 text-slate-800">Ocasión o Celebración:</label>
+                    <div class="grid grid-cols-3 gap-4">
+                        <label class="border border-blue-200 p-4 rounded-xl flex flex-col items-center gap-2 cursor-pointer hover:border-blue-500 transition bg-blue-50 text-center">
+                            <input type="radio" name="pc-use" value="cumpleanos" checked onchange="calculateCustomPC()" class="accent-blue-600">
+                            <i class="fa-solid fa-gift text-lg text-blue-400"></i><span class="text-xs font-bold">Cumpleaños</span>
+                        </label>
+                        <label class="border border-blue-200 p-4 rounded-xl flex flex-col items-center gap-2 cursor-pointer hover:border-blue-500 transition bg-blue-50 text-center">
+                            <input type="radio" name="pc-use" value="boda" onchange="calculateCustomPC()" class="accent-blue-600">
+                            <i class="fa-solid fa-rings-wedding text-lg text-blue-400"></i><span class="text-xs font-bold">Boda / XV</span>
+                        </label>
+                        <label class="border border-blue-200 p-4 rounded-xl flex flex-col items-center gap-2 cursor-pointer hover:border-blue-500 transition bg-blue-50 text-center">
+                            <input type="radio" name="pc-use" value="empresarial" onchange="calculateCustomPC()" class="accent-blue-600">
+                            <i class="fa-solid fa-briefcase text-lg text-blue-400"></i><span class="text-xs font-bold">Empresarial</span>
+                        </label>
+                    </div>
+                </div>
+                <div class="bg-blue-50 p-6 rounded-xl border border-blue-100">
+                    <h4 class="font-bold text-lg mb-4 flex items-center gap-2" style="color:var(--blue-bright)">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i> Sugerencia Personalizada
+                    </h4>
+                    <ul id="build-specs-list" class="space-y-3 text-slate-700 font-medium text-sm"></ul>
+                </div>
+                <button onclick="sendBuildToWhatsApp()" class="w-full btn-primary text-white font-bold py-4 rounded-xl transition flex items-center justify-center gap-3 text-lg shadow-md shadow-blue-300/30">
+                    <i class="fa-brands fa-whatsapp text-2xl"></i> Solicitar Cotización por WhatsApp
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICIOS -->
+    <section id="servicios" class="py-24 bg-white transition-colors">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="divider-cake"><i class="fa-solid fa-heart text-blue-300 text-xs"></i></div>
+            <h2 class="font-display text-4xl md:text-5xl font-black text-center mb-3 text-slate-800">Nuestros Servicios</h2>
+            <p class="text-center text-slate-500 mb-16 max-w-xl mx-auto">Creaciones artesanales a medida para cada ocasión. Agenda tu pedido con anticipación.</p>
+            <div class="grid md:grid-cols-3 gap-8 mb-12">
+                <div class="bg-white p-8 rounded-2xl shadow-md flex flex-col justify-between border border-blue-100 hover:shadow-lg hover:border-blue-300 transition">
+                    <div>
+                        <div class="w-14 h-14 bg-blue-50 text-blue-500 rounded-xl flex items-center justify-center text-2xl mb-6">
+                            <i class="fa-solid fa-cake-candles"></i>
+                        </div>
+                        <h4 class="font-display font-bold text-2xl mb-3 text-slate-800">Tortas Personalizadas</h4>
+                        <p class="text-slate-500 text-sm leading-relaxed mb-6">Diseñamos la torta de tus sueños: desde temáticas infantiles hasta creaciones nupciales de múltiples pisos con fondant y betún artesanal.</p>
+                        <ul class="space-y-2 text-xs text-slate-600 mb-6">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-blue-400"></i> Diseño digital previo incluido</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-blue-400"></i> Sabores personalizables</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-blue-400"></i> Entrega en bandeja decorada</li>
+                        </ul>
+                    </div>
+                    <button onclick="openAppointmentModal('Torta Personalizada')" class="w-full btn-primary text-white font-semibold py-3.5 rounded-xl transition flex items-center justify-center gap-2 text-sm">
+                        <i class="fa-regular fa-calendar-check"></i> Agendar Pedido
+                    </button>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-md flex flex-col justify-between border border-blue-100 hover:shadow-lg hover:border-blue-300 transition">
+                    <div>
+                        <div class="w-14 h-14 bg-amber-50 text-amber-500 rounded-xl flex items-center justify-center text-2xl mb-6">
+                            <i class="fa-solid fa-cookie-bite"></i>
+                        </div>
+                        <h4 class="font-display font-bold text-2xl mb-3 text-slate-800">Cupcakes & Minis</h4>
+                        <p class="text-slate-500 text-sm leading-relaxed mb-6">Cupcakes decorados a mano por docena, mesa dulce completa para eventos o postres individuales para regalos y bodas.</p>
+                        <ul class="space-y-2 text-xs text-slate-600 mb-6">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-blue-400"></i> Mínimo 12 unidades</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-blue-400"></i> Temáticos o clásicos</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-blue-400"></i> Caja decorada incluida</li>
+                        </ul>
+                    </div>
+                    <button onclick="openAppointmentModal('Cupcakes y Minis')" class="w-full btn-primary text-white font-semibold py-3.5 rounded-xl transition flex items-center justify-center gap-2 text-sm">
+                        <i class="fa-regular fa-calendar-check"></i> Solicitar Cotización
+                    </button>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-md flex flex-col justify-between border border-blue-100 hover:shadow-lg hover:border-blue-300 transition">
+                    <div>
+                        <div class="w-14 h-14 bg-emerald-50 text-emerald-500 rounded-xl flex items-center justify-center text-2xl mb-6">
+                            <i class="fa-solid fa-truck-fast"></i>
+                        </div>
+                        <h4 class="font-display font-bold text-2xl mb-3 text-slate-800">Delivery & Eventos</h4>
+                        <p class="text-slate-500 text-sm leading-relaxed mb-6">Servicio de entrega a domicilio en Santo Domingo. También ofrecemos catering de postres para bodas, quince años y eventos corporativos.</p>
+                        <ul class="space-y-2 text-xs text-slate-600 mb-6">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-blue-400"></i> Toda Santo Domingo</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-blue-400"></i> Gratis en pedidos +RD$ 3,000</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-blue-400"></i> Coordinación de evento</li>
+                        </ul>
+                    </div>
+                    <button onclick="openAppointmentModal('Delivery y Eventos')" class="w-full btn-primary text-white font-semibold py-3.5 rounded-xl transition flex items-center justify-center gap-2 text-sm">
+                        <i class="fa-regular fa-calendar-check"></i> Coordinar Entrega
+                    </button>
+                </div>
+            </div>
+            <!-- Extra services row -->
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-white p-8 rounded-2xl shadow-md flex flex-col justify-between border border-blue-100 hover:shadow-lg hover:border-blue-300 transition">
+                    <div>
+                        <div class="w-14 h-14 bg-purple-50 text-purple-500 rounded-xl flex items-center justify-center text-2xl mb-6">
+                            <i class="fa-solid fa-champagne-glasses"></i>
+                        </div>
+                        <h4 class="font-display font-bold text-2xl mb-3 text-slate-800">Mesa de Postres Completa</h4>
+                        <p class="text-slate-500 text-sm leading-relaxed mb-4">Servicio integral de mesa dulce para bodas, XV años y eventos corporativos. Incluye torta principal, cupcakes, macarons, galletas decoradas y más.</p>
+                    </div>
+                    <button onclick="openAppointmentModal('Mesa de Postres')" class="w-full btn-primary text-white font-semibold py-3.5 rounded-xl transition flex items-center justify-center gap-2 text-sm">
+                        <i class="fa-solid fa-star"></i> Consultar Paquete
+                    </button>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-md flex flex-col justify-between border border-blue-100 hover:shadow-lg hover:border-blue-300 transition">
+                    <div>
+                        <div class="w-14 h-14 bg-sky-50 text-sky-500 rounded-xl flex items-center justify-center text-2xl mb-6">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                        </div>
+                        <h4 class="font-display font-bold text-2xl mb-3 text-slate-800">Pedidos Especiales & Grado</h4>
+                        <p class="text-slate-500 text-sm leading-relaxed mb-4">Tortas temáticas para graduaciones universitarias, primera comunión, baby shower y más. Diseño personalizado con simbolos y colores de tu elección.</p>
+                    </div>
+                    <button onclick="openAppointmentModal('Pedido Especial')" class="w-full btn-primary text-white font-semibold py-3.5 rounded-xl transition flex items-center justify-center gap-2 text-sm">
+                        <i class="fa-solid fa-star"></i> Solicitar Info
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALERÍA -->
+    <section id="galeria" class="py-24 transition-colors" style="background: var(--blue-pale);">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="divider-cake"><i class="fa-solid fa-camera text-blue-300 text-xs"></i></div>
+            <h2 class="font-display text-4xl md:text-5xl font-black text-center mb-3 text-slate-800">Galería de Creaciones</h2>
+            <p class="text-center text-slate-500 mb-12 max-w-xl mx-auto">Cada torta es una obra de arte. Aquí algunas de nuestras creaciones más destacadas.</p>
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                <div class="relative group overflow-hidden rounded-2xl aspect-square">
+                    <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?q=80&w=500&auto=format&fit=crop" alt="Torta de chocolate" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-blue-900/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+                        <span class="text-white text-xs font-bold">Torta Chocolate Suprema</span>
+                    </div>
+                </div>
+                <div class="relative group overflow-hidden rounded-2xl aspect-square">
+                    <img src="https://images.unsplash.com/photo-1535254973040-607b474cb50d?q=80&w=500&auto=format&fit=crop" alt="Torta de bodas" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-blue-900/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+                        <span class="text-white text-xs font-bold">Torta Nupcial 3 Pisos</span>
+                    </div>
+                </div>
+                <div class="relative group overflow-hidden rounded-2xl aspect-square">
+                    <img src="https://images.unsplash.com/photo-1486427944299-d1955d23e34d?q=80&w=500&auto=format&fit=crop" alt="Cupcakes" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-blue-900/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+                        <span class="text-white text-xs font-bold">Cupcakes Decorados</span>
+                    </div>
+                </div>
+                <div class="relative group overflow-hidden rounded-2xl aspect-square">
+                    <img src="https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?q=80&w=500&auto=format&fit=crop" alt="Torta vainilla" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-blue-900/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+                        <span class="text-white text-xs font-bold">Torta Vainilla Fresas</span>
+                    </div>
+                </div>
+                <div class="relative group overflow-hidden rounded-2xl aspect-square">
+                    <img src="https://images.unsplash.com/photo-1614707267537-b85aaf00c4b7?q=80&w=500&auto=format&fit=crop" alt="Red velvet" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-blue-900/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+                        <span class="text-white text-xs font-bold">Red Velvet Premium</span>
+                    </div>
+                </div>
+                <div class="relative group overflow-hidden rounded-2xl aspect-square">
+                    <img src="https://images.unsplash.com/photo-1533134242443-d4fd215305ad?q=80&w=500&auto=format&fit=crop" alt="Cheesecake" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-blue-900/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+                        <span class="text-white text-xs font-bold">Cheesecake Frutos Rojos</span>
+                    </div>
+                </div>
+                <div class="relative group overflow-hidden rounded-2xl aspect-square">
+                    <img src="https://images.unsplash.com/photo-1611293388250-580b08c4a145?q=80&w=500&auto=format&fit=crop" alt="Torta XV" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-blue-900/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+                        <span class="text-white text-xs font-bold">Torta XV Años Premium</span>
+                    </div>
+                </div>
+                <div class="relative group overflow-hidden rounded-2xl aspect-square">
+                    <img src="https://images.unsplash.com/photo-1569864358642-9d1684040f43?q=80&w=500&auto=format&fit=crop" alt="Macarons" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-blue-900/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+                        <span class="text-white text-xs font-bold">Macarons Franceses</span>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-10">
+                <a href="https://instagram.com/pasteleria.ashly" target="_blank" class="inline-flex items-center gap-3 btn-primary text-white px-8 py-4 rounded-xl font-bold text-sm transition shadow-md shadow-blue-300/30">
+                    <i class="fa-brands fa-instagram text-lg"></i> Ver más en Instagram @pasteleria.ashly
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIOS -->
+    <section class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="divider-cake"><i class="fa-solid fa-star text-blue-300 text-xs"></i></div>
+            <h2 class="font-display text-4xl md:text-5xl font-black text-center mb-3 text-slate-800">Lo que Dicen Nuestros Clientes</h2>
+            <p class="text-center text-slate-500 mb-16 max-w-xl mx-auto">La satisfacción de nuestros clientes es nuestra mayor recompensa.</p>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="testimonial-card bg-blue-50 p-8 rounded-2xl border border-blue-100">
+                    <div class="flex items-center gap-1 mb-4">
+                        <i class="fa-solid fa-star text-amber-400 text-sm"></i><i class="fa-solid fa-star text-amber-400 text-sm"></i><i class="fa-solid fa-star text-amber-400 text-sm"></i><i class="fa-solid fa-star text-amber-400 text-sm"></i><i class="fa-solid fa-star text-amber-400 text-sm"></i>
+                    </div>
+                    <p class="text-slate-700 text-sm leading-relaxed mb-6 italic">"La torta de bodas superó todas nuestras expectativas. Fue hermosa, deliciosa, y llegó perfectamente a tiempo. ¡Todos en la boda la amaron!"</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-blue-200 rounded-full flex items-center justify-center text-blue-600 font-bold text-sm">MR</div>
+                        <div>
+                            <p class="font-bold text-sm text-slate-800">María Rodríguez</p>
+                            <p class="text-xs text-slate-400">Boda, Junio 2024</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card bg-blue-50 p-8 rounded-2xl border border-blue-100">
+                    <div class="flex items-center gap-1 mb-4">
+                        <i class="fa-solid fa-star text-amber-400 text-sm"></i><i class="fa-solid fa-star text-amber-400 text-sm"></i><i class="fa-solid fa-star text-amber-400 text-sm"></i><i class="fa-solid fa-star text-amber-400 text-sm"></i><i class="fa-solid fa-star text-amber-400 text-sm"></i>
+                    </div>
+                    <p class="text-slate-700 text-sm leading-relaxed mb-6 italic">"Pedí los cupcakes temáticos para el cumpleaños de mi hija y quedaron increíbles. El diseño fue exactamente como lo pedí y el sabor fue espectacular."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-blue-200 rounded-full flex items-center justify-center text-blue-600 font-bold text-sm">CG</div>
+                        <div>
+                            <p class="font-bold text-sm text-slate-800">Carmen García</p>
+                            <p class="text-xs text-slate-400">Cumpleaños infantil, Marzo 2025</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card bg-blue-50 p-8 rounded-2xl border border-blue-100">
+                    <div class="flex items-center gap-1 mb-4">
+                        <i class="fa-solid fa-star text-amber-400 text-sm"></i><i class="fa-solid fa-star text-amber-400 text-sm"></i><i class="fa-solid fa-star text-amber-400 text-sm"></i><i class="fa-solid fa-star text-amber-400 text-sm"></i><i class="fa-solid fa-star text-amber-400 text-sm"></i>
+                    </div>
+                    <p class="text-slate-700 text-sm leading-relaxed mb-6 italic">"Llevamos la torta corporativa al lanzamiento de nuestro producto y fue un éxito. El logo quedó perfecto y la presentación fue muy profesional."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-blue-200 rounded-full flex items-center justify-center text-blue-600 font-bold text-sm">JP</div>
+                        <div>
+                            <p class="font-bold text-sm text-slate-800">José Peña</p>
+                            <p class="text-xs text-slate-400">Evento Corporativo, Enero 2025</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOBRE NOSOTROS -->
+    <section id="nosotros" class="py-24 text-white" style="background: linear-gradient(135deg, var(--blue-deep) 0%, var(--blue-mid) 100%);">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="divider-cake" style="--tw-border-opacity:1;"><i class="fa-solid fa-star text-blue-300 text-xs"></i></div>
+            <h2 class="font-display text-4xl font-black text-center mb-16 tracking-tight">Nuestra Historia</h2>
+            <div class="grid md:grid-cols-2 gap-12">
+                <div class="space-y-8">
+                    <div class="bg-white/10 border border-white/10 p-6 rounded-xl">
+                        <h3 class="text-xl font-display font-bold mb-2 flex items-center gap-2 text-blue-300"><i class="fa-solid fa-bullseye"></i> Nuestra Misión</h3>
+                        <p class="text-sm text-blue-100 leading-relaxed">Crear experiencias dulces únicas para cada cliente, usando solo ingredientes de primera calidad, con amor artesanal en cada detalle y puntualidad en cada entrega.</p>
+                    </div>
+                    <div class="bg-white/10 border border-white/10 p-6 rounded-xl">
+                        <h3 class="text-xl font-display font-bold mb-2 flex items-center gap-2 text-amber-300"><i class="fa-solid fa-eye"></i> Nuestra Visión</h3>
+                        <p class="text-sm text-blue-100 leading-relaxed">Convertirnos en la pastelería artesanal de mayor confianza en Santo Domingo, reconocida por la creatividad, sabor y el toque personal que ponemos en cada creación.</p>
+                    </div>
+                    <div class="bg-white/10 border border-white/10 p-6 rounded-xl">
+                        <h3 class="text-xl font-display font-bold mb-2 flex items-center gap-2 text-green-300"><i class="fa-solid fa-leaf"></i> Nuestros Valores</h3>
+                        <div class="grid grid-cols-2 gap-2 mt-3">
+                            <div class="flex items-center gap-2 text-xs text-blue-100"><i class="fa-solid fa-check text-green-400"></i> Calidad Premium</div>
+                            <div class="flex items-center gap-2 text-xs text-blue-100"><i class="fa-solid fa-check text-green-400"></i> Puntualidad</div>
+                            <div class="flex items-center gap-2 text-xs text-blue-100"><i class="fa-solid fa-check text-green-400"></i> Creatividad</div>
+                            <div class="flex items-center gap-2 text-xs text-blue-100"><i class="fa-solid fa-check text-green-400"></i> Personalización</div>
+                            <div class="flex items-center gap-2 text-xs text-blue-100"><i class="fa-solid fa-check text-green-400"></i> Higiene Total</div>
+                            <div class="flex items-center gap-2 text-xs text-blue-100"><i class="fa-solid fa-check text-green-400"></i> Amor Artesanal</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-gradient-to-br from-white/10 to-white/5 rounded-2xl p-8 border border-white/10 flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs bg-blue-500/20 border border-blue-500/30 text-blue-300 px-3 py-1 rounded-full font-bold uppercase">Fundadora & Chef Pastelera</span>
+                        <h3 class="font-display text-3xl font-black mt-3 text-white">Ashly</h3>
+                        <p class="text-blue-300 font-semibold text-sm mt-0.5">Pastelera Artesanal • Creadora & Fundadora</p>
+                        <p class="text-blue-100 text-sm leading-relaxed mt-4">"Pastelería Ashly nació de la pasión por endulzar la vida de las personas. Cada torta que hago lleva mi corazón; porque creo que los momentos especiales merecen sabores que jamás se olvidan."</p>
+                        <div class="mt-6 grid grid-cols-2 gap-4">
+                            <div class="bg-white/10 rounded-xl p-4 text-center">
+                                <div class="text-2xl font-display font-black text-white">8+</div>
+                                <div class="text-xs text-blue-300 mt-1">Años de experiencia</div>
+                            </div>
+                            <div class="bg-white/10 rounded-xl p-4 text-center">
+                                <div class="text-2xl font-display font-black text-white">500+</div>
+                                <div class="text-xs text-blue-300 mt-1">Tortas creadas</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-8">
+                        <a href="https://wa.me/18098512688" target="_blank" class="btn-gold w-full text-white font-bold py-3 rounded-xl transition flex items-center justify-center gap-2 text-sm">
+                            <i class="fa-brands fa-whatsapp text-lg"></i> Hablar con Ashly
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACTO Y UBICACIÓN -->
+    <section id="contacto" class="py-24 bg-white text-slate-800 border-t border-blue-100">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <div class="divider-cake"><i class="fa-solid fa-location-dot text-blue-300 text-xs"></i></div>
+                <h2 class="font-display text-4xl font-black tracking-tight mb-3 text-slate-800">Visítanos o Contáctanos</h2>
+                <p class="text-slate-500 max-w-xl mx-auto">Recogida en tienda o delivery. Contáctanos por cualquiera de nuestros canales.</p>
+            </div>
+            <div class="grid lg:grid-cols-3 gap-8 items-start">
+                <!-- Ubicación -->
+                <div class="bg-blue-50 border border-blue-100 p-8 rounded-2xl shadow-sm space-y-6">
+                    <h3 class="text-xl font-display font-bold border-b border-blue-200 pb-3 flex items-center gap-2" style="color:var(--blue-bright)">
+                        <i class="fa-solid fa-location-dot"></i> Ubicación
+                    </h3>
+                    <div class="space-y-4">
+                        <div>
+                            <p class="text-xs uppercase font-bold text-slate-400 tracking-wider">Dirección Principal</p>
+                            <p class="text-sm font-semibold mt-1 leading-relaxed text-slate-700">Santo Domingo, República Dominicana</p>
+                        </div>
+                        <div>
+                            <p class="text-xs uppercase font-bold text-slate-400 tracking-wider">Nota de Entrega</p>
+                            <p class="text-sm text-slate-500 mt-1 leading-relaxed">Pedidos con mínimo 48 horas de anticipación. Delivery disponible en toda Santo Domingo.</p>
+                        </div>
+                    </div>
+                    <div class="w-full h-40 bg-blue-100 rounded-xl flex flex-col justify-center items-center relative overflow-hidden border border-blue-200">
+                        <i class="fa-solid fa-map-location-dot text-4xl text-blue-400 animate-pulse"></i>
+                        <span class="text-xs font-bold text-slate-600 mt-2">Ubicación GPS</span>
+                        <a href="https://maps.google.com" target="_blank" class="absolute bottom-3 btn-primary text-white font-bold py-2 px-4 rounded-xl text-xs transition flex items-center gap-1.5 shadow-md shadow-blue-300/30">
+                            <i class="fa-solid fa-location-arrow text-[10px]"></i> Abrir en Google Maps
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Horarios -->
+                <div class="bg-blue-50 border border-blue-100 p-8 rounded-2xl shadow-sm space-y-6">
+                    <h3 class="text-xl font-display font-bold border-b border-blue-200 pb-3 flex items-center gap-2 text-amber-600">
+                        <i class="fa-regular fa-clock"></i> Horarios
+                    </h3>
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-center bg-white p-3 rounded-xl border border-blue-100 shadow-sm">
+                            <span class="font-bold text-sm text-slate-700">Lunes a Viernes</span>
+                            <span class="text-xs font-semibold bg-blue-50 text-blue-600 px-3 py-1 rounded-md">8:00 AM - 6:00 PM</span>
+                        </div>
+                        <div class="flex justify-between items-center bg-white p-3 rounded-xl border border-blue-100 shadow-sm">
+                            <span class="font-bold text-sm text-slate-700">Sábados</span>
+                            <span class="text-xs font-semibold bg-amber-50 text-amber-600 px-3 py-1 rounded-md">9:00 AM - 4:00 PM</span>
+                        </div>
+                        <div class="flex justify-between items-center bg-white p-3 rounded-xl border border-blue-100 shadow-sm opacity-75">
+                            <span class="font-bold text-sm text-slate-400">Domingos</span>
+                            <span class="text-xs font-semibold bg-blue-50 text-blue-500 px-3 py-1 rounded-md">Solo entregas previas</span>
+                        </div>
+                    </div>
+                    <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 flex gap-2.5 items-start">
+                        <i class="fa-solid fa-triangle-exclamation text-amber-500 mt-0.5 text-sm"></i>
+                        <p class="text-[11px] text-amber-700 font-medium leading-relaxed">Para pedidos especiales en feriados, se requiere coordinación previa con al menos 72 horas de antelación.</p>
+                    </div>
+                </div>
+
+                <!-- Contacto -->
+                <div class="bg-blue-50 border border-blue-100 p-8 rounded-2xl shadow-sm space-y-4">
+                    <h3 class="text-xl font-display font-bold border-b border-blue-200 pb-3 flex items-center gap-2 text-emerald-600">
+                        <i class="fa-solid fa-headset"></i> Contacto
+                    </h3>
+                    <a href="https://wa.me/18098512688" target="_blank" class="flex items-center gap-4 p-3.5 border border-blue-100 rounded-xl hover:bg-green-500/5 transition-all bg-white shadow-sm group">
+                        <div class="w-10 h-10 bg-green-50 text-green-500 rounded-lg flex items-center justify-center text-xl group-hover:scale-110 transition-transform">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </div>
+                        <div>
+                            <p class="font-bold text-xs text-slate-400 uppercase">WhatsApp</p>
+                            <p class="text-sm font-black text-slate-700 mt-0.5">+1 (809) 851-2688</p>
+                        </div>
+                    </a>
+                    <a href="tel:+18098512688" class="flex items-center gap-4 p-3.5 border border-blue-100 rounded-xl hover:bg-blue-500/5 transition-all bg-white shadow-sm group">
+                        <div class="w-10 h-10 bg-blue-50 rounded-lg flex items-center justify-center text-xl group-hover:scale-110 transition-transform" style="color:var(--blue-bright)">
+                            <i class="fa-solid fa-phone"></i>
+                        </div>
+                        <div>
+                            <p class="font-bold text-xs text-slate-400 uppercase">Teléfono</p>
+                            <p class="text-sm font-black text-slate-700 mt-0.5">+1 (809) 851-2688</p>
+                        </div>
+                    </a>
+                    <a href="mailto:pasteleria.ashly@gmail.com?subject=Pedido%20Pastelería%20Ashly" class="flex items-center gap-4 p-3.5 border border-blue-100 rounded-xl hover:bg-blue-500/5 transition-all bg-white shadow-sm group">
+                        <div class="w-10 h-10 bg-blue-50 rounded-lg flex items-center justify-center text-xl group-hover:scale-110 transition-transform" style="color:var(--blue-bright)">
+                            <i class="fa-regular fa-envelope"></i>
+                        </div>
+                        <div>
+                            <p class="font-bold text-xs text-slate-400 uppercase">Correo</p>
+                            <p class="text-[11px] font-black text-slate-700 mt-0.5 break-all">pasteleria.ashly@gmail.com</p>
+                        </div>
+                    </a>
+                    <a href="https://instagram.com/pasteleria.ashly" target="_blank" class="flex items-center gap-4 p-3.5 border border-blue-100 rounded-xl hover:bg-purple-500/5 transition-all bg-white shadow-sm group">
+                        <div class="w-10 h-10 bg-purple-50 text-purple-500 rounded-lg flex items-center justify-center text-xl group-hover:scale-110 transition-transform">
+                            <i class="fa-brands fa-instagram"></i>
+                        </div>
+                        <div>
+                            <p class="font-bold text-xs text-slate-400 uppercase">Instagram</p>
+                            <p class="text-[11px] font-black text-slate-700 mt-0.5">@pasteleria.ashly</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="py-10 text-white" style="background: var(--blue-deep);">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-3 gap-8 mb-8 pb-8 border-b border-white/10">
+                <div>
+                    <div class="flex items-center gap-2 mb-3">
+                        <i class="fa-solid fa-cake-candles text-2xl text-blue-300"></i>
+                        <span class="font-display text-xl font-bold text-white">Pastelería Ashly</span>
+                    </div>
+                    <p class="text-xs text-blue-200 leading-relaxed">Dulces artesanales elaborados con amor e ingredientes premium. Santo Domingo, República Dominicana.</p>
+                </div>
+                <div>
+                    <p class="text-xs font-bold uppercase tracking-widest text-blue-300 mb-3">Navegación</p>
+                    <div class="grid grid-cols-2 gap-1">
+                        <a href="#inicio" class="text-xs text-blue-200 hover:text-white transition">Inicio</a>
+                        <a href="#catalogo" class="text-xs text-blue-200 hover:text-white transition">Catálogo</a>
+                        <a href="#servicios" class="text-xs text-blue-200 hover:text-white transition">Servicios</a>
+                        <a href="#galeria" class="text-xs text-blue-200 hover:text-white transition">Galería</a>
+                        <a href="#nosotros" class="text-xs text-blue-200 hover:text-white transition">Nosotros</a>
+                        <a href="#contacto" class="text-xs text-blue-200 hover:text-white transition">Contacto</a>
+                    </div>
+                </div>
+                <div>
+                    <p class="text-xs font-bold uppercase tracking-widest text-blue-300 mb-3">Contacto Directo</p>
+                    <a href="https://wa.me/18098512688" class="flex items-center gap-2 text-xs text-blue-200 hover:text-white transition mb-2">
+                        <i class="fa-brands fa-whatsapp text-green-400"></i> +1 (809) 851-2688
+                    </a>
+                    <a href="mailto:pasteleria.ashly@gmail.com" class="flex items-center gap-2 text-xs text-blue-200 hover:text-white transition mb-2">
+                        <i class="fa-regular fa-envelope text-blue-400"></i> pasteleria.ashly@gmail.com
+                    </a>
+                    <a href="https://instagram.com/pasteleria.ashly" class="flex items-center gap-2 text-xs text-blue-200 hover:text-white transition">
+                        <i class="fa-brands fa-instagram text-purple-400"></i> @pasteleria.ashly
+                    </a>
+                </div>
+            </div>
+            <div class="text-center text-xs text-blue-300">
+                <i class="fa-solid fa-cake-candles mr-1"></i> &copy; 2025 Pastelería Ashly — Hecho con amor en Santo Domingo, RD.
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/18098512688" target="_blank" class="fixed bottom-8 right-8 z-40 w-14 h-14 bg-green-500 hover:bg-green-600 text-white rounded-full flex items-center justify-center text-2xl shadow-2xl shadow-green-500/40 transition-all hover:scale-110">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <script>
+    // ═══════════════════════════════════════════
+    // BASE DE DATOS DE PRODUCTOS
+    // ═══════════════════════════════════════════
+    const productos = [
+        { id: 1, nombre: 'Torta de Chocolate Suprema', categoria: 'Tortas', precio: 2800, img: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?q=80&w=600&auto=format&fit=crop', desc: '3 pisos de chocolate belga, relleno de ganache y betún de crema de mantequilla artesanal.', tag: 'Más Pedida' },
+        { id: 2, nombre: 'Torta de Vainilla con Fresas', categoria: 'Tortas', precio: 2200, img: 'https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?q=80&w=600&auto=format&fit=crop', desc: 'Bizcocho esponjoso de vainilla con relleno de crema pastelera y fresas frescas.', tag: 'Clásica' },
+        { id: 3, nombre: 'Torta Red Velvet Elegante', categoria: 'Tortas', precio: 3200, img: 'https://images.unsplash.com/photo-1614707267537-b85aaf00c4b7?q=80&w=600&auto=format&fit=crop', desc: 'Red velvet auténtico con cream cheese frosting y decoración de terciopelo premium.', tag: 'Premium' },
+        { id: 4, nombre: 'Torta de Bodas 3 Pisos', categoria: 'Tortas de Bodas', precio: 9500, img: 'https://images.unsplash.com/photo-1535254973040-607b474cb50d?q=80&w=600&auto=format&fit=crop', desc: 'Torta nupcial de 3 niveles con fondant, flores de azúcar y detalles dorados. Para 60-80 personas.', tag: 'Nupcial' },
+        { id: 5, nombre: 'Cupcakes Decorados x12', categoria: 'Cupcakes', precio: 1200, img: 'https://images.unsplash.com/photo-1486427944299-d1955d23e34d?q=80&w=600&auto=format&fit=crop', desc: 'Docena de cupcakes decorados a mano. Elige sabor y diseño personalizado. Caja decorada incluida.', tag: 'Por Docena' },
+        { id: 6, nombre: 'Cupcakes Temáticos x24', categoria: 'Cupcakes', precio: 2200, img: 'https://images.unsplash.com/photo-1587668178277-295251f900ce?q=80&w=600&auto=format&fit=crop', desc: '24 cupcakes con decoración temática para fiestas infantiles o eventos especiales.', tag: 'Eventos' },
+        { id: 7, nombre: 'Cheesecake de Frutos Rojos', categoria: 'Postres', precio: 1800, img: 'https://images.unsplash.com/photo-1533134242443-d4fd215305ad?q=80&w=600&auto=format&fit=crop', desc: 'Cheesecake cremoso con base de galleta, cubierto de salsa de frutos rojos casera artesanal.', tag: 'Sin Horno' },
+        { id: 8, nombre: 'Flan de Caramelo Artesanal', categoria: 'Postres', precio: 750, img: 'https://images.unsplash.com/photo-1551024709-8f23befc6f87?q=80&w=600&auto=format&fit=crop', desc: 'Flan tradicional dominicano con caramelo casero. Disponible en porción individual o familiar.', tag: 'Tradicional' },
+        { id: 9, nombre: 'Macarons Franceses x10', categoria: 'Postres', precio: 950, img: 'https://images.unsplash.com/photo-1569864358642-9d1684040f43?q=80&w=600&auto=format&fit=crop', desc: 'Macarons auténticos en 5 sabores: fresa, pistache, vainilla, chocolate y limón. Caja elegante.', tag: 'Importados' },
+        { id: 10, nombre: 'Bizcocho de Cumpleaños', categoria: 'Tortas', precio: 1500, img: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?q=80&w=600&auto=format&fit=crop', desc: 'Bizcocho tradicional dominicano con betún decorado. Sirve 15-20 personas.', tag: 'Favorito' },
+        { id: 11, nombre: 'Brownies Belga x9', categoria: 'Postres', precio: 800, img: 'https://images.unsplash.com/photo-1515037893149-de7f840978e2?q=80&w=600&auto=format&fit=crop', desc: 'Brownies húmedos de chocolate belga con nueces tostadas. Caja de 9 unidades.', tag: 'Artesanal' },
+        { id: 12, nombre: 'Torta de XV Años Premium', categoria: 'Tortas de Bodas', precio: 8500, img: 'https://images.unsplash.com/photo-1611293388250-580b08c4a145?q=80&w=600&auto=format&fit=crop', desc: 'Torta de quinceañera personalizada con corona, flores y paleta de colores a elección.', tag: 'Especial' },
+        { id: 13, nombre: 'Torta Infantil Temática', categoria: 'Tortas', precio: 2500, img: 'https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?q=80&w=600&auto=format&fit=crop', desc: 'Torta temática para cumpleaños infantil. Personajes, unicornios, dinosaurios, superhéroes y más.', tag: 'Niños' },
+        { id: 14, nombre: 'Torta Corporativa con Logo', categoria: 'Corporativo', precio: 3500, img: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?q=80&w=600&auto=format&fit=crop', desc: 'Torta rectangular corporativa con logo impreso en fondant. Sirve 30-40 personas. Lista en 48h.', tag: 'Empresarial' },
+        { id: 15, nombre: 'Galletas Decoradas x20', categoria: 'Postres', precio: 1100, img: 'https://images.unsplash.com/photo-1499636136210-6f4ee915583e?q=80&w=600&auto=format&fit=crop', desc: '20 galletas decoradas con royal icing. Perfectas para regalos, bodas o eventos especiales.', tag: 'Regalo' },
+        { id: 16, nombre: 'Tiramisú Clásico Familiar', categoria: 'Postres', precio: 1400, img: 'https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?q=80&w=600&auto=format&fit=crop', desc: 'Tiramisú auténtico italiano con mascarpone, café espresso y cacao belga. Porción familiar.', tag: 'Italiano' },
+    ];
+
+    let carrito = [];
+
+    function createCategoryFilters() {
+        const categorias = ['Todas', ...new Set(productos.map(p => p.categoria))];
+        const container = document.getElementById('category-filters');
+        container.innerHTML = categorias.map((cat, i) => `
+            <button onclick="setCategoryFilter(this, '${cat}')"
+                class="px-4 py-1.5 rounded-full text-xs font-bold border transition
+                ${i === 0 ? 'text-white border-transparent' : 'text-slate-600 border-blue-200 bg-white hover:border-blue-400'}"
+                style="${i === 0 ? 'background:var(--blue-bright)' : ''}">
+                ${cat}
+            </button>`).join('');
+    }
+
+    function setCategoryFilter(btn, cat) {
+        document.querySelectorAll('#category-filters button').forEach(b => {
+            b.className = 'px-4 py-1.5 rounded-full text-xs font-bold border transition text-slate-600 border-blue-200 bg-white hover:border-blue-400';
+            b.style.background = '';
+        });
+        btn.className = 'px-4 py-1.5 rounded-full text-xs font-bold border transition text-white border-transparent';
+        btn.style.background = 'var(--blue-bright)';
+        filterProducts();
+    }
+
+    function getActiveCategory() {
+        const btns = document.querySelectorAll('#category-filters button');
+        for (const b of btns) {
+            if (b.style.background === 'var(--blue-bright)' || b.style.background === 'rgb(37, 99, 235)') return b.textContent.trim();
+        }
+        return 'Todas';
+    }
+
+    function filterProducts() {
+        const q = document.getElementById('search-bar').value.toLowerCase();
+        const maxP = parseInt(document.getElementById('price-range').value);
+        const cat = getActiveCategory();
+        document.getElementById('price-filter-val').textContent = `RD$ ${maxP.toLocaleString()}`;
+        const filtered = productos.filter(p =>
+            (cat === 'Todas' || p.categoria === cat) &&
+            p.precio <= maxP &&
+            (p.nombre.toLowerCase().includes(q) || p.categoria.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q))
+        );
+        displayProducts(filtered);
+    }
+
+    function displayProducts(lista = productos) {
+        const container = document.getElementById('products-container');
+        if (!lista.length) {
+            container.innerHTML = `<div class="col-span-4 text-center py-16 text-slate-400"><i class="fa-solid fa-face-sad-tear text-5xl mb-4 block text-blue-200"></i><p class="font-bold">No encontramos lo que buscas.</p></div>`;
+            return;
+        }
+        container.innerHTML = lista.map(p => `
+            <div class="product-card bg-white rounded-2xl overflow-hidden shadow-sm border border-blue-50 hover:shadow-xl hover:border-blue-200 relative">
+                <div class="ribbon ${p.tag === 'Premium' || p.tag === 'Nupcial' || p.tag === 'Especial' ? 'gold-ribbon' : ''}">${p.tag}</div>
+                <img src="${p.img}" alt="${p.nombre}" class="w-full h-48 object-cover">
+                <div class="p-5">
+                    <span class="text-xs font-semibold text-blue-400 uppercase tracking-wide">${p.categoria}</span>
+                    <h4 class="font-display font-bold text-lg mt-1 text-slate-800 leading-tight">${p.nombre}</h4>
+                    <p class="text-xs text-slate-500 mt-1 leading-relaxed line-clamp-2">${p.desc}</p>
+                    <div class="flex items-center justify-between mt-4">
+                        <span class="font-black text-xl" style="color:var(--blue-bright)">RD$ ${p.precio.toLocaleString()}</span>
+                        <button onclick="addToCart(${p.id})" class="btn-primary text-white text-xs font-bold py-2 px-4 rounded-xl flex items-center gap-1.5">
+                            <i class="fa-solid fa-plus"></i> Agregar
+                        </button>
+                    </div>
+                </div>
+            </div>`).join('');
+    }
+
+    function toggleCartMenu() {
+        const s = document.getElementById('cart-sidebar');
+        s.classList.toggle('translate-x-full');
+    }
+
+    function addToCart(id) {
+        const producto = productos.find(p => p.id === id);
+        const existente = carrito.find(i => i.id === id);
+        if (existente) existente.cantidad++;
+        else carrito.push({ ...producto, cantidad: 1 });
+        updateCartUI();
+        const btn = event.currentTarget;
+        btn.innerHTML = '<i class="fa-solid fa-check"></i> Añadido';
+        setTimeout(() => btn.innerHTML = '<i class="fa-solid fa-plus"></i> Agregar', 1200);
+    }
+
+    function removeFromCart(id) {
+        carrito = carrito.filter(i => i.id !== id);
+        updateCartUI();
+    }
+
+    function updateCartUI() {
+        const total = carrito.reduce((a, i) => a + i.precio * i.cantidad, 0);
+        document.getElementById('cart-count').textContent = carrito.reduce((a, i) => a + i.cantidad, 0);
+        document.getElementById('cart-total').textContent = `RD$ ${total.toLocaleString()}`;
+        const container = document.getElementById('cart-items-container');
+        if (!carrito.length) {
+            container.innerHTML = `<p class="text-slate-400 text-center py-8 text-sm">Tu pedido está vacío 🎂</p>`;
+            return;
+        }
+        container.innerHTML = carrito.map(i => `
+            <div class="flex items-center gap-3 bg-blue-50 p-3 rounded-xl">
+                <img src="${i.img}" class="w-12 h-12 object-cover rounded-lg flex-shrink-0">
+                <div class="flex-1 min-w-0">
+                    <p class="font-bold text-xs text-slate-800 truncate">${i.nombre}</p>
+                    <p class="text-xs text-slate-500">x${i.cantidad} — RD$ ${(i.precio * i.cantidad).toLocaleString()}</p>
+                </div>
+                <button onclick="removeFromCart(${i.id})" class="text-blue-300 hover:text-blue-500 text-sm flex-shrink-0"><i class="fa-solid fa-trash"></i></button>
+            </div>`).join('');
+    }
+
+    function handleCardFormatting(input) {
+        let v = input.value.replace(/\D/g, '').slice(0, 16);
+        input.value = v.replace(/(.{4})/g, '$1 ').trim();
+        const icon = document.getElementById('card-brand-icon');
+        if (v.startsWith('4')) icon.innerHTML = '<i class="fa-brands fa-cc-visa text-blue-600"></i>';
+        else if (/^5[1-5]/.test(v) || /^222[1-9]/.test(v)) icon.innerHTML = '<i class="fa-brands fa-cc-mastercard text-orange-500"></i>';
+        else if (v.startsWith('34') || v.startsWith('37')) icon.innerHTML = '<i class="fa-brands fa-cc-amex text-blue-500"></i>';
+        else icon.innerHTML = '<i class="fa-solid fa-credit-card"></i>';
+    }
+
+    function handleExpiryFormatting(input) {
+        let v = input.value.replace(/\D/g, '').slice(0, 4);
+        if (v.length > 2) v = v.slice(0, 2) + '/' + v.slice(2);
+        input.value = v;
+    }
+
+    // ═══════════════════════════════════
+    // TOGGLE MÉTODO DE PAGO
+    // ═══════════════════════════════════
+    let activePayment = 'tarjeta';
+
+    function togglePaymentPanel(tipo) {
+        activePayment = tipo;
+
+        // Reset all tabs
+        ['tarjeta','debito','efectivo'].forEach(t => {
+            const tab = document.getElementById('tab-' + t);
+            tab.classList.remove('border-2','border-blue-500','bg-blue-50','border-green-500','bg-green-50');
+            tab.classList.add('border','border-blue-100','bg-white');
+            tab.querySelector('i').className = tab.querySelector('i').className.replace(/text-(blue|green|slate)-\d+/, 'text-slate-400');
+        });
+
+        // Activate selected tab
+        const activeTab = document.getElementById('tab-' + tipo);
+        if (tipo === 'efectivo') {
+            activeTab.classList.remove('border','border-blue-100','bg-white');
+            activeTab.classList.add('border-2','border-green-500','bg-green-50');
+            activeTab.querySelector('i').className = activeTab.querySelector('i').className.replace('text-slate-400','text-green-500');
+        } else {
+            activeTab.classList.remove('border','border-blue-100','bg-white');
+            activeTab.classList.add('border-2','border-blue-500','bg-blue-50');
+            activeTab.querySelector('i').className = activeTab.querySelector('i').className.replace('text-slate-400','text-blue-500');
+        }
+
+        // Set radio values
+        if (tipo === 'tarjeta') document.querySelector('input[name="payment-method"][value="Crédito"]').checked = true;
+        else if (tipo === 'debito') document.querySelector('input[name="payment-method"][value="Débito"]').checked = true;
+        else document.querySelector('input[name="payment-method"][value="Efectivo"]').checked = true;
+
+        // Show/hide panels
+        document.getElementById('panel-tarjeta').classList.toggle('hidden', tipo === 'efectivo');
+        document.getElementById('panel-efectivo').classList.toggle('hidden', tipo !== 'efectivo');
+
+        // Update confirm button
+        const btn = document.getElementById('checkout-btn');
+        if (tipo === 'efectivo') {
+            btn.innerHTML = '<i class="fa-solid fa-money-bill-wave text-lg"></i> Confirmar Pago en Efectivo';
+            btn.classList.remove('btn-primary');
+            btn.classList.add('btn-cash');
+        } else {
+            btn.innerHTML = '<i class="fa-brands fa-whatsapp text-lg"></i> Confirmar Pedido por WhatsApp';
+            btn.classList.remove('btn-cash');
+            btn.classList.add('btn-primary');
+        }
+    }
+
+    function checkoutCart() {
+        if (!carrito.length) { alert('Tu pedido está vacío. Agrega productos antes de confirmar.'); return; }
+
+        let total = 0;
+        carrito.forEach(item => { total += item.precio * item.cantidad; });
+
+        let mensaje = `*🎂 Pastelería Ashly - NUEVO PEDIDO*\n\n`;
+        mensaje += `🛍️ *Detalle del Pedido:*\n`;
+        carrito.forEach(item => {
+            mensaje += `- ${item.cantidad}x ${item.nombre} (RD$ ${(item.precio * item.cantidad).toLocaleString()})\n`;
+        });
+        mensaje += `\n💰 *Total:* RD$ ${total.toLocaleString()}\n`;
+
+        if (activePayment === 'efectivo') {
+            // — PAGO EN EFECTIVO —
+            const nombre = document.getElementById('cash-name').value.trim();
+            const direccion = document.getElementById('cash-address').value.trim();
+            if (!nombre) { alert('Por favor ingresa tu nombre completo.'); return; }
+            if (!direccion) { alert('Por favor ingresa tu dirección de entrega.'); return; }
+
+            const confirmado = confirm(
+                `✅ CONFIRMAR PEDIDO EN EFECTIVO\n\n` +
+                `👤 Cliente: ${nombre}\n` +
+                `📍 Entrega: ${direccion}\n` +
+                `💰 Total a pagar: RD$ ${total.toLocaleString()}\n\n` +
+                `¿Confirmas el pedido? Se enviará por WhatsApp.`
+            );
+            if (!confirmado) return;
+
+            mensaje += `💵 *Método de Pago:* Efectivo (pago al recibir)\n`;
+            mensaje += `👤 *Cliente:* ${nombre}\n`;
+            mensaje += `📍 *Dirección de Entrega:* ${direccion}\n\n`;
+            mensaje += `_Por favor confirmar disponibilidad, fecha y hora de entrega._`;
+
+        } else {
+            // — PAGO CON TARJETA —
+            const tipoTarjeta = document.querySelector('input[name="payment-method"]:checked').value;
+            const numeroTarjeta = document.getElementById('card-number').value.trim();
+            const expTarjeta = document.getElementById('card-expiry').value.trim();
+            const cvvTarjeta = document.getElementById('card-cvv').value.trim();
+            if (!numeroTarjeta || !expTarjeta || !cvvTarjeta) { alert('Por favor completa los datos de tu tarjeta para proceder.'); return; }
+            let marca = 'No identificada';
+            const cn = numeroTarjeta.replace(/\s+/g, '');
+            if (cn.startsWith('4')) marca = 'Visa';
+            else if (/^5[1-5]/.test(cn)) marca = 'MasterCard';
+            else if (cn.startsWith('34') || cn.startsWith('37')) marca = 'American Express';
+            const maskedCard = numeroTarjeta.slice(0, 4) + ' •••• •••• ' + numeroTarjeta.slice(-4);
+            mensaje += `💳 *Método de Pago:* Tarjeta de ${tipoTarjeta}\n`;
+            mensaje += `🏷️ *Franquicia:* ${marca}\n`;
+            mensaje += `🔒 *Cuenta Referencial:* ${maskedCard}\n\n`;
+            mensaje += `_Por favor confirmar disponibilidad y fecha de entrega._`;
+        }
+
+        window.open(`https://wa.me/18098512688?text=${encodeURIComponent(mensaje)}`, '_blank');
+    }
+
+    function calculateCustomPC() {
+        const budget = parseInt(document.getElementById('pc-budget').value);
+        const use = document.querySelector('input[name="pc-use"]:checked').value;
+        document.getElementById('budget-value').textContent = `RD$ ${budget.toLocaleString()}`;
+        const list = document.getElementById('build-specs-list');
+        list.innerHTML = '';
+        let specs = [];
+        if (use === 'cumpleanos') {
+            if (budget < 2000) specs = ['Bizcocho redondo 1 piso (10-12 personas)', 'Betún de crema de mantequilla clásico', 'Decoración con nombre y edad en fondant', 'Paleta de colores: 1 color principal', '🎉 Entrega en 24-48 horas'];
+            else if (budget < 5000) specs = ['Torta 2 pisos (20-25 personas)', 'Relleno premium: mousse, dulce de leche o fruta', 'Decoración temática personalizada', 'Flores de betún o fondant incluidas', '🎉 Diseño digital previo incluido'];
+            else specs = ['Torta 3 pisos espectacular (40+ personas)', 'Relleno gourmet y betún artesanal premium', 'Decoración con figura 3D o detalles complejos', 'Fotografía de la torta incluida', '🎉 Entrega en bandeja decorada'];
+        } else if (use === 'boda') {
+            if (budget < 4000) specs = ['Torta nupcial 2 pisos pequeña', 'Fondant blanco con lazo y flores sencillas', 'Sabores: vainilla o chocolate', 'Para 20-30 invitados', '💍 Coordinar diseño con anticipación'];
+            else if (budget < 8000) specs = ['Torta de boda 3 pisos elegante', 'Fondant premium con flores de azúcar', 'Detalles dorados o plateados', 'Para 40-60 invitados', '💍 Diseño personalizado con reunión previa'];
+            else specs = ['Torta nupcial grand luxe 4-5 pisos', 'Fondant artesanal con flores naturales comestibles', 'Figuras personalizadas novios incluidas', 'Para 80-100+ invitados', '💍 Servicio premium con prueba de sabores'];
+        } else if (use === 'empresarial') {
+            if (budget < 3000) specs = ['Torta rectangular corporativa mediana', 'Logo de la empresa en fondant o buttercream', 'Colores corporativos personalizados', 'Sirve 20-30 personas', '🏢 Lista en 48 horas'];
+            else if (budget < 6000) specs = ['Torta corporativa de 2 pisos con diseño premium', 'Logo en alta resolución e impresión comestible', 'Cupcakes complementarios x24 incluidos', 'Perfecta para lanzamientos o aniversarios', '🏢 Fotografía profesional del producto'];
+            else specs = ['Set completo: Torta + 50 cupcakes + banner dulce', 'Mesa de postres temáticos corporativos', 'Diseño integral de identidad visual en azúcar', 'Entrega e instalación en el evento', '🏢 Coordinador de evento asignado'];
+        }
+        list.innerHTML = specs.map(s => `
+            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-xs" style="color:var(--blue-bright)"></i> ${s}</li>`).join('');
+    }
+
+    function sendBuildToWhatsApp() {
+        const budget = document.getElementById('pc-budget').value;
+        const use = document.querySelector('input[name="pc-use"]:checked').value;
+        const specs = Array.from(document.querySelectorAll('#build-specs-list li')).map(li => li.innerText).join('\n');
+        const ocasion = use === 'cumpleanos' ? 'Cumpleaños' : use === 'boda' ? 'Boda / XV Años' : 'Empresarial';
+        let msg = `*🎂 SOLICITUD DE COTIZACIÓN - PASTELERÍA ASHLY*\n\n`;
+        msg += `💰 *Presupuesto:* RD$ ${parseInt(budget).toLocaleString()}\n`;
+        msg += `🎯 *Ocasión:* ${ocasion}\n\n`;
+        msg += `✨ *Sugerencia Seleccionada:*\n${specs}\n\n`;
+        msg += `_Deseo confirmar disponibilidad y coordinar los detalles de diseño._`;
+        window.open(`https://wa.me/18098512688?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    function openAppointmentModal(tipo) {
+        let cliente = prompt('Para agendar tu pedido, ingresa tu nombre completo:');
+        if (!cliente) return;
+        let evento = prompt('¿Para qué fecha o evento necesitas el pedido? (Ej: Cumpleaños 15 junio):');
+        if (!evento) return;
+        let msg = `*📅 AGENDAMIENTO DE PEDIDO - PASTELERÍA ASHLY*\n\n`;
+        msg += `👤 *Cliente:* ${cliente}\n`;
+        msg += `🎂 *Servicio:* ${tipo}\n`;
+        msg += `📅 *Fecha / Evento:* ${evento}\n\n`;
+        msg += `_Por favor asígneme el horario de consulta disponible para coordinar el diseño._`;
+        window.open(`https://wa.me/18098512688?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    window.onload = function () {
+        createCategoryFilters();
+        displayProducts();
+        calculateCustomPC();
+    };
+    </script>
+</body>
+</html>
